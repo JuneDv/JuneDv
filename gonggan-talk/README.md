@@ -58,6 +58,20 @@
 
 (화면은 시험 데이터)
 
+### 4-1. 화면 흐름 검토 (와이어플로우)
+
+디자인과 별개로 **화면 구조와 사용자 흐름이 맞게 이어지는지**를 [wireflow-review](https://github.com/JeongK7998/wireflow-review) 스킬로 점검합니다. 건축주 앱의 화면 18개를 접속 · 진행 현황 · 공간 Talk · 내 정보 네 묶음으로 옮긴 더미 화면을 화살표로 잇고, 버튼을 직접 눌러 보며 빠진 단계나 복귀 경로를 찾습니다.
+
+<img width="1280" alt="건축주 앱 와이어플로우 전체 보기" src="wireflow/wireflow-overview.png" />
+
+- 정상 경로뿐 아니라 **실패·취소·복구 경로**를 같이 모델링: 비밀번호 5회 → 15분, 10회 → 1시간, 15회 → 완전 잠금과 관리자 문의·해제, 잠금 중 초대 링크 접속, 빈 문의 차단, 현장 추가 틀림 뒤 재시도, 첨부 취소 시 입력 유지
+- 기획 요구사항 12건을 브라우저에서 자동 재생해 확인(전체 여정 6, 예외·복귀 5, 시나리오 10 모두 통과). 요구사항마다 "통과 / 문제 / 미검증"이 표시되고, 아직 정하지 않은 정책은 **"기획 확인 필요"**로 남겨 둠(비밀번호 자가 복구 수단, 입금 계좌 표시 시점, 근무시간 밖 전화 처리 등 5건)
+- 더미에서 먼저 바꿔 보는 **개선안**을 같이 담아 둠: 완전 잠금 화면의 담당 직원 전화 버튼, 틀림 화면에서 초대 링크 요청으로 이어 주기
+
+<img width="1280" alt="흐름 검증 패널과 완전 잠금 화면" src="wireflow/wireflow-review.png" />
+
+파일: [`wireflow/owner-app.html`](wireflow/owner-app.html)(내려받아 브라우저로 열면 직접 눌러볼 수 있는 단일 HTML) · [`wireflow/owner-app.flow.json`](wireflow/owner-app.flow.json)(화면·동작·시나리오·검증 항목 원본). 화면 속 번호·비밀번호는 모두 가짜 값입니다.
+
 ## 5. 데이터와 권한
 
 - **원본은 Jira.** 상태 변경은 Jira에서만. 앱에서 적은 값(상차일·인허가·기초·메모·대화)은 앱 DB에만 저장하고 Jira로 되쓰지 않음. 둘이 다르면 "수정됨" 표시만
@@ -74,7 +88,7 @@
 | 백엔드 | Supabase: Postgres + RLS, Edge Functions(로그인·푸시·정리), Realtime, Storage, Vault |
 | 연동 | n8n(4시간 주기 Jira → DB), Jira REST API, Google Sheets 이관 스크립트 |
 | 알림 | 웹 푸시(FCM/APNs), 근무시간·조용한 시간 규칙 |
-| 품질 | Playwright 시각 회귀 테스트(가짜 Supabase 스텁), 적대적 멀티모델 리뷰([iris](https://github.com/JuneDv/iris)) |
+| 품질 | Playwright 시각 회귀 테스트(가짜 Supabase 스텁), 적대적 멀티모델 리뷰([iris](https://github.com/JuneDv/iris)), 화면 흐름 검토([wireflow-review](https://github.com/JeongK7998/wireflow-review), 아래 4-1) |
 
 ## 7. 내가 한 일
 
